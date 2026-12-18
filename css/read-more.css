@@ -1,0 +1,127 @@
+/**
+ * Read More gate: front-end styles.
+ *
+ * The fold applies only while <html> carries .rmf-on, which a small
+ * inline script adds at the top of <head>. Without JavaScript, or in a
+ * browser without :has() support, these selectors match nothing and the
+ * article shows in full.
+ *
+ * The content container is found with :has(> .rmf-gate), so the module
+ * works with any theme markup (.entry-content, .wp-block-post-content
+ * and so on) without wrapping the article in an extra element.
+ *
+ * @package Read_More_Gate
+ * @version 1.1.0
+ */
+
+.rmf-gate {
+	display: none;
+}
+
+/* Folded container. */
+.rmf-on :has(> .rmf-gate):not(.rmf-open) {
+	position: relative;
+	max-height: var(--rmf-height, 600px);
+	overflow: hidden;
+}
+
+/* Clip vertically only, so wide and full-width blocks keep their bleed. */
+@supports (overflow: clip) {
+	.rmf-on :has(> .rmf-gate):not(.rmf-open) {
+		overflow-x: visible;
+		overflow-y: clip;
+	}
+}
+
+/* Opening animation (inline max-height is set by js/read-more.js). */
+.rmf-on .rmf-animating {
+	overflow: hidden;
+}
+
+@supports (overflow: clip) {
+	.rmf-on .rmf-animating {
+		overflow-x: visible;
+		overflow-y: clip;
+	}
+}
+
+/* Fade and button, pinned to the visible bottom edge of the fold. */
+.rmf-on :has(> .rmf-gate):not(.rmf-open) > .rmf-gate {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	box-sizing: border-box;
+	max-width: none;
+	height: var(--rmf-fade-height, 160px);
+	margin: 0;
+	padding: 0 1rem 1.5rem;
+	background: linear-gradient(to bottom, transparent 0%, var(--rmf-fade, #ffffff) 72%);
+	pointer-events: none;
+}
+
+.rmf-gate__button {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: auto;
+	min-height: 48px;
+	margin: 0;
+	padding: 0.75em 2em;
+	border: 1px solid var(--rmf-button-border, #111111);
+	border-radius: var(--rmf-radius, 4px);
+	background: var(--rmf-button-bg, #ffffff);
+	box-shadow: none;
+	color: var(--rmf-button-text, #111111);
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	text-transform: none;
+	cursor: pointer;
+	pointer-events: auto;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.rmf-gate__button:hover,
+.rmf-gate__button:focus-visible {
+	border-color: var(--rmf-button-hover-bg, #111111);
+	background: var(--rmf-button-hover-bg, #111111);
+	color: var(--rmf-button-hover-text, #ffffff);
+}
+
+.rmf-gate__button:focus-visible {
+	outline: 2px solid var(--rmf-button-hover-bg, #111111);
+	outline-offset: 3px;
+}
+
+/* The container receives programmatic focus after opening. */
+.rmf-open[data-rmf-focus]:focus {
+	outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rmf-gate__button {
+		transition: none;
+	}
+}
+
+/* Printing always gives the full article. */
+@media print {
+	.rmf-on :has(> .rmf-gate) {
+		max-height: none !important;
+		overflow: visible !important;
+	}
+
+	.rmf-gate {
+		display: none !important;
+	}
+}

@@ -1,0 +1,429 @@
+/**
+ * Read More gate: settings screen styles.
+ *
+ * Minimal layout on a white card, with the admin colour scheme's accent
+ * colour for active and focused states.
+ *
+ * @package Read_More_Gate
+ * @version 1.1.0
+ */
+
+.rmf-admin {
+	--rmf-a-accent: var(--wp-admin-theme-color, #2271b1);
+	--rmf-a-text: #1e1e1e;
+	--rmf-a-muted: #646970;
+	--rmf-a-line: #e2e4e7;
+	--rmf-a-soft: #f6f7f7;
+	--rmf-a-surface: #ffffff;
+	--rmf-a-radius: 8px;
+	max-width: 920px;
+	color: var(--rmf-a-text);
+}
+
+.rmf-admin [hidden] {
+	display: none !important;
+}
+
+/* Header ----------------------------------------------------------------- */
+
+.rmf-admin__header {
+	margin: 24px 0 24px;
+}
+
+.rmf-admin .rmf-admin__title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.rmf-admin__lead {
+	max-width: 62ch;
+	margin: 0;
+	color: var(--rmf-a-muted);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+/* Tabs ------------------------------------------------------------------- */
+
+.rmf-tabs {
+	display: flex;
+	gap: 4px;
+	margin: 0 0 24px;
+	border-bottom: 1px solid var(--rmf-a-line);
+}
+
+.rmf-tabs__tab {
+	appearance: none;
+	margin: 0 0 -1px;
+	padding: 12px 16px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--rmf-a-muted);
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rmf-tabs__tab:hover {
+	color: var(--rmf-a-text);
+}
+
+.rmf-tabs__tab.is-active {
+	border-bottom-color: var(--rmf-a-accent);
+	color: var(--rmf-a-text);
+}
+
+.rmf-tabs__tab:focus-visible {
+	border-radius: 2px;
+	outline: 2px solid var(--rmf-a-accent);
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+/* Card and rows ---------------------------------------------------------- */
+
+.rmf-card {
+	border: 1px solid var(--rmf-a-line);
+	border-radius: var(--rmf-a-radius);
+	background: var(--rmf-a-surface);
+}
+
+.rmf-field {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 8px 32px;
+	padding: 20px 24px;
+	border-top: 1px solid var(--rmf-a-line);
+}
+
+.rmf-card > .rmf-field:first-child {
+	border-top: 0;
+}
+
+.rmf-field__label {
+	padding-top: 6px;
+	font-weight: 500;
+}
+
+.rmf-field__help {
+	max-width: 58ch;
+	margin: 8px 0 0;
+	color: var(--rmf-a-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.rmf-admin input[type="text"],
+.rmf-admin input[type="number"] {
+	min-height: 36px;
+	border-color: #c3c4c7;
+	border-radius: 6px;
+	box-shadow: none;
+}
+
+.rmf-admin input[type="text"]:focus,
+.rmf-admin input[type="number"]:focus {
+	border-color: var(--rmf-a-accent);
+	box-shadow: 0 0 0 1px var(--rmf-a-accent);
+}
+
+/* Number with unit ------------------------------------------------------- */
+
+.rmf-number {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.rmf-number input[type="number"] {
+	width: 110px;
+}
+
+.rmf-number__unit {
+	color: var(--rmf-a-muted);
+}
+
+/* Switch ----------------------------------------------------------------- */
+
+.rmf-switch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding-top: 4px;
+	cursor: pointer;
+}
+
+.rmf-switch input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+}
+
+.rmf-switch__track {
+	position: relative;
+	flex: none;
+	width: 36px;
+	height: 20px;
+	border-radius: 999px;
+	background: #c3c4c7;
+	transition: background-color 0.15s ease;
+}
+
+.rmf-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ffffff;
+	transition: transform 0.15s ease;
+}
+
+.rmf-switch input:checked + .rmf-switch__track {
+	background: var(--rmf-a-accent);
+}
+
+.rmf-switch input:checked + .rmf-switch__track::after {
+	transform: translateX(16px);
+}
+
+.rmf-switch input:focus-visible + .rmf-switch__track {
+	outline: 2px solid var(--rmf-a-accent);
+	outline-offset: 2px;
+}
+
+/* Segmented control ------------------------------------------------------ */
+
+.rmf-segmented {
+	display: inline-flex;
+	padding: 3px;
+	border-radius: 8px;
+	background: var(--rmf-a-soft);
+}
+
+.rmf-segmented__item {
+	position: relative;
+	cursor: pointer;
+}
+
+.rmf-segmented__item input {
+	position: absolute;
+	opacity: 0;
+}
+
+.rmf-segmented__item span {
+	display: block;
+	padding: 7px 16px;
+	border-radius: 6px;
+	color: var(--rmf-a-muted);
+	font-weight: 500;
+}
+
+.rmf-segmented__item input:checked + span {
+	background: var(--rmf-a-surface);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+	color: var(--rmf-a-text);
+}
+
+.rmf-segmented__item input:focus-visible + span {
+	outline: 2px solid var(--rmf-a-accent);
+	outline-offset: 1px;
+}
+
+/* Checkbox lists --------------------------------------------------------- */
+
+.rmf-checklist {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 8px 16px;
+	padding-top: 4px;
+}
+
+.rmf-checklist--scroll {
+	max-height: 240px;
+	padding: 12px;
+	overflow-y: auto;
+	border: 1px solid var(--rmf-a-line);
+	border-radius: 6px;
+}
+
+.rmf-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.rmf-check input {
+	margin: 0;
+}
+
+/* Colour schemes --------------------------------------------------------- */
+
+.rmf-schemes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 12px;
+}
+
+.rmf-schemes__item {
+	position: relative;
+	cursor: pointer;
+}
+
+.rmf-schemes__item input {
+	position: absolute;
+	opacity: 0;
+}
+
+.rmf-schemes__card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid var(--rmf-a-line);
+	border-radius: var(--rmf-a-radius);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rmf-schemes__item input:checked + .rmf-schemes__card {
+	border-color: var(--rmf-a-accent);
+	box-shadow: 0 0 0 1px var(--rmf-a-accent);
+}
+
+.rmf-schemes__item input:focus-visible + .rmf-schemes__card {
+	outline: 2px solid var(--rmf-a-accent);
+	outline-offset: 2px;
+}
+
+.rmf-schemes__swatch {
+	display: flex;
+}
+
+.rmf-schemes__swatch i {
+	display: block;
+	width: 22px;
+	height: 22px;
+	margin-right: -6px;
+	border: 2px solid var(--rmf-a-surface);
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px var(--rmf-a-line);
+}
+
+.rmf-schemes__swatch .rmf-schemes__custom {
+	background: conic-gradient(#e64545, #e6c845, #45e67a, #45b3e6, #8a45e6, #e64545);
+}
+
+.rmf-schemes__name {
+	font-weight: 500;
+}
+
+/* Custom colours --------------------------------------------------------- */
+
+.rmf-colours {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 16px 24px;
+}
+
+.rmf-colour label {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--rmf-a-muted);
+	font-size: 13px;
+}
+
+/* Preview ---------------------------------------------------------------- */
+
+.rmf-preview__page {
+	position: relative;
+	height: 240px;
+	padding: 28px 32px;
+	overflow: hidden;
+	box-sizing: border-box;
+	border: 1px solid var(--rmf-a-line);
+	border-radius: var(--rmf-a-radius);
+	background: var(--rmf-p-fade, #ffffff);
+}
+
+.rmf-preview__line {
+	display: block;
+	height: 10px;
+	margin-bottom: 14px;
+	border-radius: 5px;
+	background: var(--rmf-p-text, #111111);
+	opacity: 0.16;
+}
+
+.rmf-preview__gate {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	height: var(--rmf-p-fade-height, 160px);
+	padding-bottom: 24px;
+	box-sizing: border-box;
+	background: linear-gradient(to bottom, transparent 0%, var(--rmf-p-fade, #ffffff) 72%);
+}
+
+.rmf-preview__button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 28px;
+	box-sizing: border-box;
+	border: 1px solid var(--rmf-p-border, #111111);
+	border-radius: var(--rmf-p-radius, 4px);
+	background: var(--rmf-p-bg, #ffffff);
+	color: var(--rmf-p-text, #111111);
+	font-size: 15px;
+	font-weight: 500;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.rmf-preview__page:hover .rmf-preview__button {
+	border-color: var(--rmf-p-hover-bg, #111111);
+	background: var(--rmf-p-hover-bg, #111111);
+	color: var(--rmf-p-hover-text, #ffffff);
+}
+
+/* Actions ---------------------------------------------------------------- */
+
+.rmf-actions {
+	margin: 24px 0 0;
+}
+
+.rmf-actions .button-primary {
+	min-height: 40px;
+	padding: 0 20px;
+	border-radius: 6px;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 782px) {
+	.rmf-field {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 16px;
+	}
+
+	.rmf-field__label {
+		padding-top: 0;
+	}
+
+	.rmf-tabs {
+		overflow-x: auto;
+	}
+}
